@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="You are invited to celebrate the wedding of Ananya & Vikram — 18 January 2027. Shree Ganeshay Namah." />
+  <meta name="theme-color" content="#0a0a0c" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ananya & Vikram — Wedding Invitation" />
+  <meta property="og:description" content="Join us for our wedding celebration. Shree Ganeshay Namah." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&amp;h=630&amp;fit=crop&amp;q=80" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ananya & Vikram — Wedding Invitation" />
+  <meta name="twitter:description" content="Join us for our wedding celebration." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&amp;h=630&amp;fit=crop&amp;q=80" />
+  <title>Ananya & Vikram — Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #0a0a0c;
+      --bg-card: rgba(18, 16, 14, 0.85);
+      --gold-1: #f4e4bc;
+      --gold-2: #c9a227;
+      --gold-3: #8b6914;
+      --gold-glow: rgba(201, 162, 39, 0.45);
+      --text-muted: rgba(244, 228, 188, 0.72);
+      --border-soft: rgba(201, 162, 39, 0.25);
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --font-display: "Playfair Display", Georgia, serif;
+      --font-script: "Great Vibes", cursive;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-display);
+      background: var(--bg-deep);
+      color: var(--gold-1);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+      position: relative;
+    }
+
+    /* Subtle paper grain */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0.75rem;
+      z-index: 10001;
+      padding: 0.65rem 1.25rem;
+      background: var(--gold-2);
+      color: #0a0a0c;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+
+    .skip-link:focus {
+      left: 0.75rem;
+      outline: 2px solid var(--gold-1);
+      outline-offset: 2px;
+    }
+
+    #main-content { position: relative; z-index: 1; }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--gold-2);
+      outline-offset: 3px;
+    }
+
+    /* --- Loading screen --- */
+    #loader {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: radial-gradient(ellipse at 50% 30%, #1a1510 0%, #0a0908 55%, #000 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    #loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-om {
+      font-family: var(--font-script);
+      font-size: clamp(1.75rem, 5vw, 2.75rem);
+      max-width: 90vw;
+      text-align: center;
+      line-height: 1.3;
+      background: linear-gradient(135deg, var(--gold-1), var(--gold-2), var(--gold-3));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 24px var(--gold-glow));
+      animation: pulseGlow 2s ease-in-out infinite;
+    }
+
+    .loader-bar {
+      width: min(200px, 50vw);
+      height: 3px;
+      margin-top: 2rem;
+      background: rgba(201, 162, 39, 0.2);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .loader-bar::after {
+      content: "";
+      display: block;
+      height: 100%;
+      width: 40%;
+      background: linear-gradient(90deg, transparent, var(--gold-2), transparent);
+      animation: loadSlide 1.2s ease-in-out infinite;
+    }
+
+    @keyframes loadSlide {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(350%); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { filter: drop-shadow(0 0 20px var(--gold-glow)); opacity: 1; }
+      50% { filter: drop-shadow(0 0 40px rgba(201, 162, 39, 0.6)); opacity: 0.9; }
+    }
+
+    /* --- Particles / hearts canvas --- */
+    #particles-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* --- Card envelope wrapper --- */
+    .card-stage {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      perspective: 2000px;
+      padding: 0 1rem 6rem;
+    }
+
+    .envelope {
+      max-width: 920px;
+      margin: 0 auto;
+      position: relative;
+      transform-style: preserve-3d;
+    }
+
+    .envelope-inner {
+      background: linear-gradient(165deg, rgba(30, 26, 22, 0.95) 0%, rgba(12, 10, 8, 0.98) 100%);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      box-shadow:
+        0 0 0 1px rgba(255, 215, 140, 0.06),
+        0 24px 80px rgba(0, 0, 0, 0.65),
+        0 0 120px rgba(201, 162, 39, 0.08);
+      overflow: hidden;
+      transform-origin: top center;
+      animation: cardReveal 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+    }
+
+    @keyframes cardReveal {
+      0% {
+        opacity: 0;
+        transform: rotateX(-12deg) translateY(40px) scale(0.96);
+      }
+      100% {
+        opacity: 1;
+        transform: rotateX(0) translateY(0) scale(1);
+      }
+    }
+
+    .floral-corner {
+      position: absolute;
+      width: 140px;
+      height: 140px;
+      opacity: 0.35;
+      pointer-events: none;
+      background: radial-gradient(circle at center, rgba(201, 162, 39, 0.4) 0%, transparent 70%);
+      filter: blur(1px);
+    }
+
+    .floral-corner::before {
+      content: "❧";
+      position: absolute;
+      font-size: 4rem;
+      color: var(--gold-3);
+      opacity: 0.5;
+    }
+
+    .floral-corner.tl { top: -20px; left: -20px; }
+    .floral-corner.tr { top: -20px; right: -20px; transform: scaleX(-1); }
+    .floral-corner.bl { bottom: -20px; left: -20px; transform: scaleY(-1); }
+    .floral-corner.br { bottom: -20px; right: -20px; transform: scale(-1); }
+
+    /* Chandelier motif */
+    .chandelier {
+      text-align: center;
+      padding: 1.5rem 1rem 0.5rem;
+      font-size: 2.5rem;
+      line-height: 1;
+      opacity: 0.45;
+      letter-spacing: 0.3em;
+      color: var(--gold-2);
+      text-shadow: 0 0 20px var(--gold-glow);
+      animation: chandelierFloat 6s ease-in-out infinite;
+    }
+
+    @keyframes chandelierFloat {
+      0%, 100% { transform: translateY(0); opacity: 0.4; }
+      50% { transform: translateY(-4px); opacity: 0.55; }
+    }
+
+    /* --- Typography --- */
+    .gold-text {
+      background: linear-gradient(135deg, #fff8e7 0%, var(--gold-2) 45%, var(--gold-3) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 24px rgba(201, 162, 39, 0.35));
+    }
+
+    .script-xl {
+      font-family: var(--font-script);
+      font-size: clamp(2.2rem, 6vw, 3.8rem);
+      font-weight: 400;
+      letter-spacing: 0.02em;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .section-title span {
+      display: inline-block;
+      border-bottom: 1px solid rgba(201, 162, 39, 0.35);
+      padding-bottom: 0.5rem;
+    }
+
+    /* --- Sections --- */
+    section[data-animate] {
+      padding: 3rem 1.5rem;
+      text-align: center;
+      opacity: 0;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    section[data-animate].visible {
+      opacity: 1;
+    }
+
+    [data-animate] .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-animate].visible .reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    [data-animate].visible .reveal:nth-child(1) { transition-delay: 0.06s; }
+    [data-animate].visible .reveal:nth-child(2) { transition-delay: 0.14s; }
+    [data-animate].visible .reveal:nth-child(3) { transition-delay: 0.22s; }
+    [data-animate].visible .reveal:nth-child(4) { transition-delay: 0.3s; }
+    [data-animate].visible .reveal:nth-child(5) { transition-delay: 0.38s; }
+    [data-animate].visible .reveal:nth-child(6) { transition-delay: 0.46s; }
+
+    [data-animate].visible .events-grid .reveal:nth-child(1) { transition-delay: 0.14s; }
+    [data-animate].visible .events-grid .reveal:nth-child(2) { transition-delay: 0.22s; }
+    [data-animate].visible .events-grid .reveal:nth-child(3) { transition-delay: 0.3s; }
+    [data-animate].visible .events-grid .reveal:nth-child(4) { transition-delay: 0.38s; }
+
+    [data-animate].visible .gallery .gallery-item.reveal:nth-child(1) { transition-delay: 0.14s; }
+    [data-animate].visible .gallery .gallery-item.reveal:nth-child(2) { transition-delay: 0.18s; }
+    [data-animate].visible .gallery .gallery-item.reveal:nth-child(3) { transition-delay: 0.22s; }
+    [data-animate].visible .gallery .gallery-item.reveal:nth-child(4) { transition-delay: 0.26s; }
+    [data-animate].visible .gallery .gallery-item.reveal:nth-child(5) { transition-delay: 0.3s; }
+    [data-animate].visible .gallery .gallery-item.reveal:nth-child(6) { transition-delay: 0.34s; }
+
+    .hero {
+      padding: 2.5rem 1.5rem 3rem;
+    }
+
+    .ganesh {
+      font-family: var(--font-script);
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+      margin-bottom: 1rem;
+      color: var(--gold-1);
+      text-shadow: 0 0 30px var(--gold-glow);
+      animation: fadeInSoft 1.2s ease 0.5s both;
+    }
+
+    @keyframes fadeInSoft {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .names-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .name-main {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 8vw, 4.5rem);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .ampersand {
+      font-family: var(--font-script);
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      color: var(--gold-2);
+      margin: 0 0.25rem;
+    }
+
+    .date-block {
+      margin-top: 1rem;
+    }
+
+    .wedding-date {
+      font-size: clamp(1.1rem, 3vw, 1.35rem);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .tagline {
+      margin-top: 0.75rem;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--text-muted);
+    }
+
+    .glass-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 2rem 1.5rem;
+      margin: 0 auto;
+      max-width: 640px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .invite-text {
+      font-size: 1.05rem;
+      color: rgba(244, 228, 188, 0.88);
+      line-height: 1.85;
+    }
+
+    /* Countdown */
+    .countdown-wrap {
+      margin: 2rem auto 0;
+      max-width: 560px;
+    }
+
+    .countdown-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+    }
+
+    .countdown .unit {
+      background: linear-gradient(180deg, rgba(40, 35, 28, 0.9), rgba(20, 18, 14, 0.95));
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 1rem 0.5rem;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    .countdown .num {
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      font-weight: 600;
+      background: linear-gradient(135deg, var(--gold-1), var(--gold-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .countdown .lbl {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 0.35rem;
+    }
+
+    /* Events */
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .event-card {
+      background: linear-gradient(165deg, rgba(35, 30, 24, 0.9), rgba(15, 13, 10, 0.95));
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 1.5rem 1.25rem;
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+
+    .event-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5), 0 0 40px rgba(201, 162, 39, 0.12);
+      border-color: rgba(201, 162, 39, 0.45);
+    }
+
+    .event-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 0.5rem;
+      color: var(--gold-1);
+    }
+
+    .event-card .meta {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Venue */
+    .map-wrap {
+      margin-top: 1.5rem;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 12px 48px rgba(0, 0, 0, 0.45);
+      aspect-ratio: 16 / 10;
+      max-height: 380px;
+    }
+
+    .map-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      filter: grayscale(0.2) contrast(1.05);
+    }
+
+    .venue-address {
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 0.75rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .gallery-item {
+      position: relative;
+      aspect-ratio: 1;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      cursor: pointer;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.03);
+      box-shadow: 0 12px 40px rgba(201, 162, 39, 0.2);
+      z-index: 2;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.08);
+    }
+
+    .gallery-item::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.5), transparent 50%);
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+      padding: 1rem 2.25rem;
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #0a0a0c;
+      background: linear-gradient(135deg, #fff8e7, var(--gold-2) 55%, var(--gold-3));
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 4px 24px rgba(201, 162, 39, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 12px 40px rgba(201, 162, 39, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      filter: brightness(1.05);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      margin: 0.35rem;
+      padding: 0.75rem 1.35rem;
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--gold-1);
+      background: rgba(30, 26, 22, 0.85);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      border-color: rgba(201, 162, 39, 0.55);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .calendar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1.75rem;
+    }
+
+    .calendar-row .hint {
+      width: 100%;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .map-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      margin-top: 1rem;
+    }
+
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid var(--border-soft);
+      background: rgba(20, 18, 14, 0.92);
+      color: var(--gold-1);
+      font-size: 1.5rem;
+      cursor: pointer;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .lightbox-nav:hover {
+      border-color: rgba(201, 162, 39, 0.45);
+      background: rgba(35, 30, 24, 0.95);
+    }
+
+    .lightbox-nav.prev { left: 0.75rem; }
+    .lightbox-nav.next { right: 0.75rem; }
+
+    .lightbox-hint {
+      position: absolute;
+      bottom: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+    }
+
+    /* Fixed controls */
+    .fixed-controls {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 9000;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      align-items: flex-end;
+    }
+
+    .music-hint {
+      max-width: 140px;
+      font-size: 0.65rem;
+      line-height: 1.35;
+      letter-spacing: 0.06em;
+      text-align: right;
+      color: var(--text-muted);
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
+    }
+
+    .music-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 1px solid var(--border-soft);
+      background: linear-gradient(165deg, rgba(35, 30, 24, 0.95), rgba(12, 10, 8, 0.98));
+      color: var(--gold-2);
+      font-size: 1.25rem;
+      cursor: pointer;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 24px rgba(201, 162, 39, 0.15);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .music-btn:hover {
+      transform: scale(1.08);
+      border-color: rgba(201, 162, 39, 0.5);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55), 0 0 32px rgba(201, 162, 39, 0.25);
+    }
+
+    .music-btn.playing {
+      animation: musicPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes musicPulse {
+      0%, 100% { box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 20px rgba(201, 162, 39, 0.2); }
+      50% { box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 36px rgba(201, 162, 39, 0.4); }
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9500;
+      background: rgba(0, 0, 0, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 90vh;
+      border-radius: 12px;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.8);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--border-soft);
+      border-radius: 50%;
+      background: rgba(20, 18, 14, 0.9);
+      color: var(--gold-1);
+      font-size: 1.5rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem 3rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      letter-spacing: 0.15em;
+    }
+
+    @media (max-width: 600px) {
+      .countdown { grid-template-columns: repeat(2, 1fr); }
+      .fixed-controls { bottom: 1rem; right: 1rem; }
+      .lightbox-nav { width: 40px; height: 40px; font-size: 1.2rem; }
+      .lightbox-nav.prev { left: 0.35rem; }
+      .lightbox-nav.next { right: 0.35rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+
+      .loader-om,
+      .loader-bar::after {
+        animation: none !important;
+      }
+
+      .envelope-inner {
+        animation: none !important;
+        opacity: 1;
+        transform: none;
+      }
+
+      .chandelier,
+      .ganesh {
+        animation: none !important;
+      }
+
+      section[data-animate] {
+        transition: none;
+        opacity: 1;
+      }
+
+      [data-animate] .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+
+      .music-btn.playing {
+        animation: none !important;
+      }
+
+      .event-card:hover {
+        transform: none;
+      }
+
+      .gallery-item:hover {
+        transform: none;
+      }
+
+      .gallery-item:hover img {
+        transform: none;
+      }
+
+      #particles-canvas {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to invitation</a>
+  <div id="loader" aria-live="polite" aria-busy="true">
+    <div class="loader-om">Shree Ganeshay Namah</div>
+    <div class="loader-bar" role="progressbar" aria-label="Loading"></div>
+  </div>
+
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+
+  <main id="main-content" class="card-stage">
+    <div class="envelope">
+      <div class="floral-corner tl"></div>
+      <div class="floral-corner tr"></div>
+      <div class="floral-corner bl"></div>
+      <div class="floral-corner br"></div>
+
+      <div class="envelope-inner">
+        <div class="chandelier" aria-hidden="true">✦ ✧ ✦</div>
+
+        <header class="hero">
+          <p class="ganesh">Shree Ganeshay Namah</p>
+          <div class="names-row">
+            <span class="name-main gold-text">Ananya</span>
+            <span class="ampersand">&amp;</span>
+            <span class="name-main gold-text">Vikram</span>
+          </div>
+          <div class="date-block">
+            <p class="wedding-date">Sunday — 18 January 2027</p>
+            <p class="tagline">Two hearts, one soul, a lifetime of celebration</p>
+          </div>
+          <div class="calendar-row">
+            <span class="hint">Save the date</span>
+            <a class="btn-secondary" id="link-google-cal" href="#" target="_blank" rel="noopener noreferrer">Google Calendar</a>
+            <button type="button" class="btn-secondary" id="btn-ics">Download .ics</button>
+          </div>
+        </header>
+
+        <section class="invite-section" data-animate>
+          <h2 class="section-title gold-text reveal"><span>Invitation</span></h2>
+          <div class="glass-panel reveal">
+            <p class="invite-text">
+              With the blessings of Lord Ganesha and our beloved families, we joyfully invite you to grace our wedding celebrations.
+              Your presence will add warmth and happiness to our most special day as we begin our journey together.
+            </p>
+            <p class="invite-text" lang="hi" style="margin-top: 1.25rem; font-size: 1.1rem;">
+              सपरिवार आपका हार्दिक स्वागत है।
+            </p>
+            <p class="invite-text" style="margin-top: 1.5rem; font-size: 0.92rem;">
+              <strong class="gold-text" style="font-style: normal;">Dress code:</strong> Festive Indian ·
+              <strong class="gold-text" style="font-style: normal;">Gifts:</strong> Your presence is our greatest gift.
+            </p>
+          </div>
+          <div class="countdown-wrap reveal">
+            <p class="countdown-label">Celebration begins in</p>
+            <div class="countdown" id="countdown">
+              <div class="unit"><div class="num" id="cd-days">00</div><div class="lbl">Days</div></div>
+              <div class="unit"><div class="num" id="cd-hours">00</div><div class="lbl">Hours</div></div>
+              <div class="unit"><div class="num" id="cd-mins">00</div><div class="lbl">Minutes</div></div>
+              <div class="unit"><div class="num" id="cd-secs">00</div><div class="lbl">Seconds</div></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="events-section" data-animate>
+          <h2 class="section-title gold-text reveal"><span>Events</span></h2>
+          <div class="events-grid">
+            <article class="event-card reveal">
+              <h3 class="gold-text">Haldi</h3>
+              <p class="meta">16 Jan 2027 · 10:00 AM</p>
+              <p class="meta">Residence — Garden Lawn</p>
+            </article>
+            <article class="event-card reveal">
+              <h3 class="gold-text">Mehendi</h3>
+              <p class="meta">16 Jan 2027 · 4:00 PM onwards</p>
+              <p class="meta">The Grand Courtyard</p>
+            </article>
+            <article class="event-card reveal">
+              <h3 class="gold-text">Wedding</h3>
+              <p class="meta">18 Jan 2027 · 7:00 PM</p>
+              <p class="meta">Traditional Vedic ceremony</p>
+            </article>
+            <article class="event-card reveal">
+              <h3 class="gold-text">Reception</h3>
+              <p class="meta">19 Jan 2027 · 8:00 PM</p>
+              <p class="meta">Dinner &amp; dancing under the stars</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="venue-section" data-animate>
+          <h2 class="section-title gold-text reveal"><span>Venue</span></h2>
+          <div class="glass-panel reveal">
+            <p class="invite-text" style="margin-bottom: 0;">
+              <strong class="gold-text" style="font-style: normal;">The Royal Heritage Palace</strong><br />
+              Bandra West, Mumbai, Maharashtra 400050
+            </p>
+            <div class="map-actions">
+              <a class="btn-secondary" id="link-maps-external" href="#" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
+            </div>
+            <div class="map-wrap">
+              <iframe
+                title="Wedding venue location"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3771.402561784123!2d72.826729!3d19.0596!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c97f346adac7%3A0xacf89f176cc6a1d!2sMumbai%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+                allowfullscreen="">
+              </iframe>
+            </div>
+            <p class="venue-address">Replace the map embed URL in CONFIG (script) with your venue’s Google Maps “Share → Embed” link for accurate directions.</p>
+          </div>
+        </section>
+
+        <section class="gallery-section" data-animate>
+          <h2 class="section-title gold-text reveal"><span>Gallery</span></h2>
+          <div class="gallery" id="gallery">
+            <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=400&amp;q=80" alt="Wedding couple" loading="lazy" decoding="async" /></div>
+            <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?w=400&amp;q=80" alt="Floral decoration" loading="lazy" decoding="async" /></div>
+            <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=400&amp;q=80" alt="Celebration" loading="lazy" decoding="async" /></div>
+            <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=400&amp;q=80" alt="Rings" loading="lazy" decoding="async" /></div>
+            <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=400&amp;q=80" alt="Wedding venue" loading="lazy" decoding="async" /></div>
+            <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1523438882030-e296858e71d0?w=400&amp;q=80" alt="Details" loading="lazy" decoding="async" /></div>
+          </div>
+        </section>
+
+        <section class="rsvp-section" data-animate>
+          <h2 class="section-title gold-text reveal"><span>RSVP</span></h2>
+          <p class="tagline reveal" style="max-width: 420px; margin: 1rem auto 0.5rem;">
+            Kindly let us know if you can join our celebration — we would love to host you.
+          </p>
+          <a class="btn-primary reveal" id="whatsapp-rsvp" href="#" target="_blank" rel="noopener noreferrer">RSVP on WhatsApp</a>
+        </section>
+
+        <footer>With love · Ananya &amp; Vikram · 2027</footer>
+      </div>
+    </div>
+  </main>
+
+  <div class="fixed-controls">
+    <p class="music-hint" id="music-hint">Tap the music button for ambience.</p>
+    <button type="button" class="music-btn" id="music-toggle" aria-label="Play or pause background music" title="Music">♪</button>
+  </div>
+
+  <!-- Replace src with your own MP3 for production; demo uses royalty-free loop-friendly sample -->
+  <audio id="bg-music" loop preload="metadata" crossorigin="anonymous">
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg" />
+  </audio>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
+    <button type="button" class="lightbox-nav prev" id="lightbox-prev" aria-label="Previous image">‹</button>
+    <button type="button" class="lightbox-nav next" id="lightbox-next" aria-label="Next image">›</button>
+    <img src="" alt="Enlarged gallery image" id="lightbox-img" />
+    <p class="lightbox-hint" id="lightbox-counter"></p>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /**
+       * CONFIG — edit this block for each client / deployment.
+       * For Open Graph: set pageUrl when you host the file (https://yourdomain.com/invite.html).
+       */
+      var CONFIG = {
+        coupleNames: "Ananya & Vikram",
+        weddingDateISO: "2027-01-18T19:00:00+05:30",
+        calendarEndISO: "2027-01-18T22:00:00+05:30",
+        venueName: "The Royal Heritage Palace",
+        venueAddress: "Bandra West, Mumbai, Maharashtra 400050",
+        mapsSearchQuery: "The Royal Heritage Palace Bandra Mumbai",
+        mapEmbedUrl:
+          "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3771.402561784123!2d72.826729!3d19.0596!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c97f346adac7%3A0xacf89f176cc6a1d!2sMumbai%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin",
+        calendarTitle: "Wedding — Ananya & Vikram",
+        calendarDetails: "Wedding ceremony — Shree Ganeshay Namah. We cannot wait to celebrate with you.",
+        whatsappNumber: "919876543210",
+        rsvpMessage: "Namaste! I would love to attend Ananya & Vikram's wedding. Please count me in.",
+        pageUrl: "",
+        ogImageUrl: "https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&h=630&fit=crop&q=80"
+      };
+
+      (function syncShareImages() {
+        if (!CONFIG.ogImageUrl) return;
+        var og = document.querySelector('meta[property="og:image"]');
+        var tw = document.querySelector('meta[name="twitter:image"]');
+        if (og) og.setAttribute("content", CONFIG.ogImageUrl);
+        if (tw) tw.setAttribute("content", CONFIG.ogImageUrl);
+      })();
+
+      var WEDDING_DATE = new Date(CONFIG.weddingDateISO);
+      var CAL_END = new Date(CONFIG.calendarEndISO);
+      var reducedMotion =
+        typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      function pad(n) {
+        return n < 10 ? "0" + n : String(n);
+      }
+
+      function toGoogleCalendarUTC(d) {
+        return d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+      }
+
+      function buildGoogleCalendarUrl() {
+        var start = toGoogleCalendarUTC(WEDDING_DATE);
+        var end = toGoogleCalendarUTC(CAL_END);
+        var params = new URLSearchParams({
+          action: "TEMPLATE",
+          text: CONFIG.calendarTitle,
+          dates: start + "/" + end,
+          details: CONFIG.calendarDetails,
+          location: CONFIG.venueName + ", " + CONFIG.venueAddress
+        });
+        return "https://www.google.com/calendar/render?" + params.toString();
+      }
+
+      function buildIcsContent() {
+        var fmt = function (d) {
+          return d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+        };
+        var uid = "wedding-" + fmt(WEDDING_DATE) + "@invite.local";
+        var lines = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//Wedding Invitation//EN",
+          "CALSCALE:GREGORIAN",
+          "METHOD:PUBLISH",
+          "BEGIN:VEVENT",
+          "UID:" + uid,
+          "DTSTAMP:" + fmt(new Date()),
+          "DTSTART:" + fmt(WEDDING_DATE),
+          "DTEND:" + fmt(CAL_END),
+          "SUMMARY:" + CONFIG.calendarTitle.replace(/,/g, "\\,"),
+          "DESCRIPTION:" + CONFIG.calendarDetails.replace(/,/g, "\\,").replace(/\n/g, "\\n"),
+          "LOCATION:" + (CONFIG.venueName + ", " + CONFIG.venueAddress).replace(/,/g, "\\,"),
+          "END:VEVENT",
+          "END:VCALENDAR"
+        ];
+        return lines.join("\r\n");
+      }
+
+      function downloadIcs() {
+        var blob = new Blob([buildIcsContent()], { type: "text/calendar;charset=utf-8" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "wedding-" + CONFIG.coupleNames.replace(/[^a-z0-9]+/gi, "-").toLowerCase() + ".ics";
+        a.click();
+        URL.revokeObjectURL(a.href);
+      }
+
+      function mapsExternalUrl() {
+        return (
+          "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.mapsSearchQuery || CONFIG.venueAddress)
+        );
+      }
+
+      /* ========== Meta: optional absolute page URL for sharing ========== */
+      if (CONFIG.pageUrl) {
+        var ogUrl = document.querySelector('meta[property="og:url"]');
+        if (!ogUrl) {
+          ogUrl = document.createElement("meta");
+          ogUrl.setAttribute("property", "og:url");
+          document.head.appendChild(ogUrl);
+        }
+        ogUrl.setAttribute("content", CONFIG.pageUrl);
+      }
+
+      /* ========== Loading screen ========== */
+      var loader = document.getElementById("loader");
+      window.addEventListener("load", function () {
+        setTimeout(function () {
+          loader.classList.add("hidden");
+          loader.setAttribute("aria-busy", "false");
+        }, reducedMotion ? 400 : 1600);
+      });
+
+      /* ========== WhatsApp & links ========== */
+      var wa = document.getElementById("whatsapp-rsvp");
+      wa.href = "https://wa.me/" + CONFIG.whatsappNumber + "?text=" + encodeURIComponent(CONFIG.rsvpMessage);
+
+      var gCal = document.getElementById("link-google-cal");
+      if (gCal) gCal.href = buildGoogleCalendarUrl();
+
+      var icsBtn = document.getElementById("btn-ics");
+      if (icsBtn) icsBtn.addEventListener("click", downloadIcs);
+
+      var mapsLink = document.getElementById("link-maps-external");
+      if (mapsLink) mapsLink.href = mapsExternalUrl();
+
+      var mapIframe = document.querySelector(".map-wrap iframe");
+      if (mapIframe && CONFIG.mapEmbedUrl) mapIframe.src = CONFIG.mapEmbedUrl;
+
+      /* ========== Countdown ========== */
+      function tickCountdown() {
+        var now = new Date().getTime();
+        var end = WEDDING_DATE.getTime();
+        var diff = end - now;
+        var elDays = document.getElementById("cd-days");
+        var elHours = document.getElementById("cd-hours");
+        var elMins = document.getElementById("cd-mins");
+        var elSecs = document.getElementById("cd-secs");
+        if (diff <= 0) {
+          elDays.textContent = "00";
+          elHours.textContent = "00";
+          elMins.textContent = "00";
+          elSecs.textContent = "00";
+          return;
+        }
+        var days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        var hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        var mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        var secs = Math.floor((diff % (1000 * 60)) / 1000);
+        elDays.textContent = pad(days);
+        elHours.textContent = pad(hours);
+        elMins.textContent = pad(mins);
+        elSecs.textContent = pad(secs);
+      }
+
+      tickCountdown();
+      setInterval(tickCountdown, 1000);
+
+      /* ========== Scroll fade-in ========== */
+      var sections = document.querySelectorAll("[data-animate]");
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+            }
+          });
+        },
+        { root: null, rootMargin: "0px 0px -12% 0px", threshold: 0.08 }
+      );
+      sections.forEach(function (s) {
+        observer.observe(s);
+      });
+
+      function revealInView() {
+        sections.forEach(function (s) {
+          var r = s.getBoundingClientRect();
+          if (r.top < window.innerHeight * 0.92 && r.bottom > 0) {
+            s.classList.add("visible");
+          }
+        });
+      }
+      revealInView();
+      window.addEventListener("load", revealInView);
+
+      if (reducedMotion) {
+        sections.forEach(function (s) {
+          s.classList.add("visible");
+        });
+      }
+
+      /* ========== Background music ========== */
+      var audio = document.getElementById("bg-music");
+      var musicBtn = document.getElementById("music-toggle");
+      var musicHint = document.getElementById("music-hint");
+      var musicOn = false;
+
+      function setMusicUI(playing) {
+        musicOn = playing;
+        musicBtn.classList.toggle("playing", playing);
+        musicBtn.textContent = playing ? "♫" : "♪";
+        musicBtn.setAttribute("aria-pressed", playing ? "true" : "false");
+        if (musicHint) musicHint.style.opacity = playing ? "0.5" : "1";
+      }
+
+      musicBtn.addEventListener("click", function () {
+        if (!audio) return;
+        if (musicOn) {
+          audio.pause();
+          setMusicUI(false);
+        } else {
+          var p = audio.play();
+          if (p !== undefined) {
+            p.then(function () {
+              setMusicUI(true);
+            }).catch(function () {
+              setMusicUI(false);
+            });
+          }
+        }
+      });
+
+      audio.addEventListener("ended", function () {
+        setMusicUI(false);
+      });
+
+      /* ========== Floating hearts / particles ========== */
+      var canvas = document.getElementById("particles-canvas");
+      var ctx = canvas ? canvas.getContext("2d") : null;
+      var particles = [];
+      var w, h;
+      var rafId = 0;
+      var particlesPaused = false;
+
+      function resize() {
+        if (!canvas) return;
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+
+      function heartPath(cx, cy, size) {
+        ctx.beginPath();
+        var topY = cy - size * 0.3;
+        ctx.moveTo(cx, cy + size * 0.35);
+        ctx.bezierCurveTo(cx - size, cy - size * 0.2, cx - size, topY, cx, topY - size * 0.15);
+        ctx.bezierCurveTo(cx + size, topY, cx + size, cy - size * 0.2, cx, cy + size * 0.35);
+        ctx.closePath();
+      }
+
+      function Particle() {
+        this.reset();
+      }
+
+      Particle.prototype.reset = function () {
+        this.x = Math.random() * w;
+        this.y = h + Math.random() * 80;
+        this.size = 4 + Math.random() * 10;
+        this.speed = 0.3 + Math.random() * 0.8;
+        this.drift = (Math.random() - 0.5) * 0.6;
+        this.alpha = 0.15 + Math.random() * 0.35;
+        this.hue = 38 + Math.random() * 18;
+      };
+
+      Particle.prototype.update = function () {
+        this.y -= this.speed;
+        this.x += this.drift + Math.sin(this.y * 0.02) * 0.3;
+        if (this.y < -30) this.reset();
+      };
+
+      Particle.prototype.draw = function () {
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.fillStyle = "hsla(" + this.hue + ", 65%, 58%, " + this.alpha + ")";
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = "rgba(201, 162, 39, 0.5)";
+        heartPath(0, 0, this.size);
+        ctx.fill();
+        ctx.restore();
+      };
+
+      function initParticles() {
+        particles = [];
+        var count = Math.min(45, Math.floor((w * h) / 18000));
+        for (var i = 0; i < count; i++) particles.push(new Particle());
+      }
+
+      function loop() {
+        if (!ctx) return;
+        if (particlesPaused) {
+          ctx.clearRect(0, 0, w, h);
+          requestAnimationFrame(loop);
+          return;
+        }
+        ctx.clearRect(0, 0, w, h);
+        for (var i = 0; i < particles.length; i++) {
+          particles[i].update();
+          particles[i].draw();
+        }
+        rafId = requestAnimationFrame(loop);
+      }
+
+      if (canvas && ctx && !reducedMotion) {
+        resize();
+        initParticles();
+        loop();
+        window.addEventListener("resize", function () {
+          resize();
+          initParticles();
+        });
+        document.addEventListener("visibilitychange", function () {
+          particlesPaused = document.hidden;
+        });
+      } else if (canvas) {
+        canvas.style.display = "none";
+      }
+
+      /* ========== Gallery lightbox + keyboard ========== */
+      var gallery = document.getElementById("gallery");
+      var lightbox = document.getElementById("lightbox");
+      var lightboxImg = document.getElementById("lightbox-img");
+      var lightboxClose = document.getElementById("lightbox-close");
+      var lightboxPrev = document.getElementById("lightbox-prev");
+      var lightboxNext = document.getElementById("lightbox-next");
+      var lightboxCounter = document.getElementById("lightbox-counter");
+      var galleryImages = [];
+      var lightboxIndex = 0;
+
+      function refreshGalleryImages() {
+        galleryImages = Array.prototype.slice.call(gallery.querySelectorAll(".gallery-item img"));
+      }
+      refreshGalleryImages();
+
+      function showLightboxAt(index) {
+        if (!galleryImages.length) return;
+        lightboxIndex = (index + galleryImages.length) % galleryImages.length;
+        var img = galleryImages[lightboxIndex];
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt || "";
+        if (lightboxCounter) {
+          lightboxCounter.textContent = lightboxIndex + 1 + " / " + galleryImages.length + " · ← → keys";
+        }
+      }
+
+      gallery.addEventListener("click", function (e) {
+        var item = e.target.closest(".gallery-item");
+        if (!item) return;
+        var img = item.querySelector("img");
+        if (!img) return;
+        refreshGalleryImages();
+        var idx = galleryImages.indexOf(img);
+        lightboxIndex = idx < 0 ? 0 : idx;
+        showLightboxAt(lightboxIndex);
+        lightbox.classList.add("open");
+        document.body.style.overflow = "hidden";
+      });
+
+      function closeLightbox() {
+        lightbox.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      function stepLightbox(delta) {
+        if (!lightbox.classList.contains("open")) return;
+        showLightboxAt(lightboxIndex + delta);
+      }
+
+      lightboxClose.addEventListener("click", closeLightbox);
+      if (lightboxPrev) lightboxPrev.addEventListener("click", function () { stepLightbox(-1); });
+      if (lightboxNext) lightboxNext.addEventListener("click", function () { stepLightbox(1); });
+      lightbox.addEventListener("click", function (e) {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (!lightbox.classList.contains("open")) return;
+        if (e.key === "Escape") {
+          closeLightbox();
+          return;
+        }
+        if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          stepLightbox(-1);
+        }
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          stepLightbox(1);
+        }
+      });
+
+      /* ========== Smooth scroll for in-page links ========== */
+      document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        a.addEventListener("click", function (e) {
+          var id = a.getAttribute("href");
+          if (id.length > 1) {
+            var target = document.querySelector(id);
+            if (target) {
+              e.preventDefault();
+              target.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+            }
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

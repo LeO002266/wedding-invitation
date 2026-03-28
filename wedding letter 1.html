@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter of Love | Arjun & Meera</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Dancing+Script:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=Cinzel:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ──────────── RESET & BASE ──────────── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --parchment:    #f5edd6;
+    --parchment-dk: #e8d9b5;
+    --parchment-mid:#eedfc0;
+    --ink:          #2c1a0e;
+    --ink-faded:    #5a3e2b;
+    --ink-light:    #8a6a50;
+    --gold:         #b8860b;
+    --gold-bright:  #d4a017;
+    --red-wax:      #8b1a1a;
+    --shadow:       rgba(44, 26, 14, 0.15);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: #1a0f07;
+    background-image:
+        radial-gradient(ellipse at 20% 50%, #2a1508 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 50%, #1f1209 0%, transparent 60%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 60px 20px 100px;
+    font-family: 'Cormorant Garamond', serif;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* wood grain table texture */
+body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+        repeating-linear-gradient(
+            88deg,
+            transparent 0px,
+            rgba(255,200,100,0.015) 1px,
+            transparent 2px,
+            transparent 60px
+        ),
+        repeating-linear-gradient(
+            92deg,
+            transparent 0px,
+            rgba(0,0,0,0.08) 1px,
+            transparent 2px,
+            transparent 80px
+        );
+    pointer-events: none; z-index: 0;
+}
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #1a0f07; }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
+
+/* ──────────── LOADER ──────────── */
+#loader {
+    position: fixed; inset: 0;
+    background: #0d0804;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    z-index: 9999;
+    gap: 24px;
+}
+
+.wax-seal-loader {
+    width: 100px; height: 100px;
+    background: var(--red-wax);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem;
+    box-shadow: 0 0 40px rgba(139,26,26,0.5), inset 0 -4px 10px rgba(0,0,0,0.3);
+    animation: sealPulse 2s ease-in-out infinite;
+    position: relative;
+}
+.wax-seal-loader::after {
+    content: '';
+    position: absolute; inset: -8px;
+    border-radius: 50%;
+    border: 1px solid rgba(139,26,26,0.3);
+    animation: sealRing 2s ease-in-out infinite;
+}
+@keyframes sealPulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.05)} }
+@keyframes sealRing  { 0%,100%{opacity:0.3;transform:scale(1)} 50%{opacity:1;transform:scale(1.15)} }
+
+.loader-text {
+    font-family: 'IM Fell English', serif;
+    color: var(--gold); font-size: 1.1rem;
+    letter-spacing: 3px; opacity: 0.7;
+    font-style: italic;
+}
+
+.open-btn {
+    font-family: 'Cinzel', serif;
+    background: none; border: 1px solid var(--gold);
+    color: var(--gold); padding: 12px 35px;
+    font-size: 0.8rem; letter-spacing: 4px; text-transform: uppercase;
+    cursor: pointer; display: none;
+    transition: 0.4s;
+}
+.open-btn:hover { background: var(--gold); color: #0d0804; }
+
+/* ──────────── ENVELOPE WRAPPER ──────────── */
+.envelope-scene {
+    position: relative; z-index: 1;
+    width: 100%; max-width: 820px;
+    perspective: 1200px;
+}
+
+/* ──────────── THE LETTER ──────────── */
+.letter {
+    background: var(--parchment);
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E"),
+        linear-gradient(160deg, #fdf5e0 0%, #f0e0b8 40%, #ead4a0 100%);
+    border-radius: 2px;
+    box-shadow:
+        0 2px 6px var(--shadow),
+        0 10px 40px rgba(0,0,0,0.4),
+        0 30px 80px rgba(0,0,0,0.3),
+        inset 0 0 60px rgba(180,130,60,0.08);
+    position: relative;
+    transform-origin: top center;
+    animation: letterUnfold 1.2s cubic-bezier(0.23, 1, 0.32, 1) both;
+    animation-play-state: paused;
+}
+
+.letter.animate { animation-play-state: running; }
+
+@keyframes letterUnfold {
+    0%   { opacity:0; transform: rotateX(-25deg) translateY(-40px) scale(0.96); }
+    100% { opacity:1; transform: rotateX(0deg) translateY(0) scale(1); }
+}
+
+/* torn / deckle edges */
+.letter::before {
+    content: '';
+    position: absolute; top: -2px; left: 0; right: 0; height: 4px;
+    background: var(--parchment);
+    clip-path: polygon(
+        0% 100%, 1% 20%, 2% 80%, 3% 10%, 4% 90%, 5% 30%, 6% 70%,
+        7% 0%, 8% 60%, 9% 20%, 10% 80%, 11% 10%, 12% 70%, 13% 30%,
+        14% 90%, 15% 0%, 16% 60%, 17% 20%, 18% 80%, 19% 40%, 20% 90%,
+        22% 10%, 24% 70%, 26% 20%, 28% 80%, 30% 10%, 32% 60%, 34% 0%,
+        36% 80%, 38% 30%, 40% 90%, 42% 10%, 44% 70%, 46% 20%, 48% 80%,
+        50% 0%, 52% 60%, 54% 30%, 56% 90%, 58% 10%, 60% 70%, 62% 40%,
+        64% 80%, 66% 20%, 68% 90%, 70% 0%, 72% 60%, 74% 30%, 76% 80%,
+        78% 10%, 80% 70%, 82% 20%, 84% 80%, 86% 30%, 88% 90%, 90% 10%,
+        92% 60%, 94% 0%, 96% 80%, 98% 20%, 100% 70%, 100% 100%
+    );
+}
+
+/* horizontal line rules */
+.letter-lines {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 35px,
+        rgba(160, 120, 60, 0.1) 35px,
+        rgba(160, 120, 60, 0.1) 36px
+    );
+    background-position: 0 90px;
+    border-radius: 2px;
+}
+
+/* red margin line */
+.letter-margin {
+    position: absolute; top: 0; bottom: 0; left: 80px;
+    width: 1px; background: rgba(180, 80, 60, 0.2);
+    pointer-events: none;
+}
+
+/* ──────────── LETTER HEADER ──────────── */
+.letter-header {
+    padding: 60px 70px 30px;
+    text-align: center;
+    border-bottom: 1px solid rgba(184, 134, 11, 0.2);
+    margin-bottom: 10px;
+    position: relative;
+}
+
+.header-ornament {
+    font-size: 1.6rem; color: var(--gold); margin-bottom: 10px;
+    letter-spacing: 8px; opacity: 0.7;
+}
+
+.letter-date-place {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 0.95rem; color: var(--ink-faded);
+    letter-spacing: 1px; margin-bottom: 25px;
+}
+
+.wax-seal {
+    width: 70px; height: 70px;
+    background: radial-gradient(circle at 40% 35%, #c0392b, #7b1a1a);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem;
+    box-shadow:
+        0 4px 15px rgba(139,26,26,0.5),
+        inset 0 -3px 8px rgba(0,0,0,0.3),
+        inset 0 2px 4px rgba(255,150,150,0.2);
+    margin: 0 auto 20px;
+    position: relative;
+}
+.wax-seal::after {
+    content: '';
+    position: absolute; inset: -5px;
+    border-radius: 50%;
+    border: 1px dashed rgba(139,26,26,0.3);
+}
+
+.couple-names {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    color: var(--ink);
+    line-height: 1.1;
+    font-weight: 700;
+    text-shadow: 2px 3px 0 rgba(44,26,14,0.08);
+    margin-bottom: 8px;
+}
+
+.ampersand {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 0.6em;
+    color: var(--gold);
+    vertical-align: middle;
+    margin: 0 10px;
+}
+
+.tagline {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem; letter-spacing: 5px;
+    color: var(--ink-light); text-transform: uppercase;
+    margin-top: 5px;
+}
+
+/* ──────────── LETTER BODY ──────────── */
+.letter-body {
+    padding: 30px 80px 50px 100px;
+}
+
+.salutation {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem; color: var(--ink); margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.letter-para {
+    font-family: 'IM Fell English', serif;
+    font-size: 1.08rem; line-height: 2;
+    color: var(--ink); margin-bottom: 22px;
+    text-align: justify;
+    text-indent: 2em;
+}
+
+.letter-para.no-indent { text-indent: 0; }
+.letter-para em { color: var(--gold); font-style: italic; }
+.letter-para strong { color: var(--red-wax); font-weight: normal; }
+
+/* ──────────── DIVIDER ──────────── */
+.letter-divider {
+    text-align: center; margin: 35px 0;
+    font-size: 1rem; color: var(--gold);
+    letter-spacing: 12px; opacity: 0.6;
+}
+
+/* ──────────── EVENTS TABLE ──────────── */
+.events-block {
+    background: rgba(180, 134, 11, 0.05);
+    border: 1px solid rgba(184, 134, 11, 0.25);
+    border-left: 3px solid var(--gold);
+    padding: 30px 35px;
+    margin: 30px 0;
+    position: relative;
+}
+.events-block::before {
+    content: 'The Celebrations';
+    position: absolute; top: -12px; left: 30px;
+    background: var(--parchment-mid);
+    padding: 0 12px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem; letter-spacing: 4px;
+    color: var(--gold); text-transform: uppercase;
+}
+
+.event-row {
+    display: flex; align-items: baseline;
+    gap: 15px; padding: 14px 0;
+    border-bottom: 1px dashed rgba(184, 134, 11, 0.2);
+}
+.event-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+.event-glyph { font-size: 1.2rem; flex-shrink: 0; width: 30px; text-align: center; }
+
+.event-name {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem; color: var(--ink); font-weight: 600;
+    min-width: 130px;
+}
+
+.event-dot {
+    flex: 1; border-bottom: 1px dotted rgba(90,62,43,0.4);
+    margin-bottom: 4px;
+}
+
+.event-when {
+    font-family: 'IM Fell English', serif;
+    font-style: italic; color: var(--ink-faded);
+    font-size: 0.95rem; white-space: nowrap;
+}
+
+/* ──────────── SHAYARI BLOCK ──────────── */
+.shayari-block {
+    text-align: center; margin: 40px 0;
+    padding: 30px 20px;
+    position: relative;
+}
+.shayari-block::before, .shayari-block::after {
+    content: '"';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 8rem; color: rgba(184,134,11,0.15);
+    position: absolute; line-height: 1;
+}
+.shayari-block::before { top: -10px; left: 10px; }
+.shayari-block::after  { content: '"'; bottom: -30px; right: 10px; }
+
+.shayari-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.3rem, 4vw, 2rem);
+    color: var(--ink); line-height: 1.9; font-weight: 500;
+}
+.shayari-text em {
+    display: block; font-family: 'IM Fell English', serif;
+    font-size: 0.75em; color: var(--ink-light);
+    margin-top: 10px; font-style: italic;
+}
+
+/* ──────────── TIMELINE AS POSTSCRIPT ──────────── */
+.ps-block {
+    margin-top: 15px;
+    padding: 25px 0;
+    border-top: 1px dashed rgba(184, 134, 11, 0.3);
+}
+.ps-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem; letter-spacing: 5px; color: var(--gold-bright);
+    text-transform: uppercase; margin-bottom: 20px; opacity: 0.8;
+}
+.ps-entry {
+    display: flex; gap: 15px; margin-bottom: 15px; align-items: flex-start;
+}
+.ps-bullet {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--gold); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.55rem; color: var(--parchment);
+    font-family: 'Cinzel', serif; margin-top: 2px;
+}
+.ps-entry p {
+    font-family: 'IM Fell English', serif;
+    font-size: 0.95rem; color: var(--ink-faded); line-height: 1.7;
+    font-style: italic;
+}
+.ps-entry p strong { color: var(--ink); font-style: normal; font-weight: normal; }
+
+/* ──────────── DRESS CODE ──────────── */
+.dresscode-inline {
+    background: rgba(184,134,11,0.04); border: 1px solid rgba(184,134,11,0.2);
+    padding: 20px 25px; margin: 25px 0;
+    display: flex; flex-wrap: wrap; gap: 20px; align-items: center;
+}
+.dress-label {
+    font-family: 'Cinzel', serif; font-size: 0.65rem;
+    letter-spacing: 3px; color: var(--gold); text-transform: uppercase;
+    flex-basis: 100%; margin-bottom: 5px;
+}
+.dress-item { display: flex; align-items: center; gap: 8px; }
+.dress-swatch {
+    width: 20px; height: 20px; border-radius: 50%;
+    border: 1px solid rgba(90,62,43,0.3);
+}
+.dress-item span {
+    font-family: 'IM Fell English', serif;
+    font-style: italic; color: var(--ink-faded); font-size: 0.9rem;
+}
+
+/* ──────────── CLOSING / SIGNATURE ──────────── */
+.closing {
+    padding: 0 80px 20px 100px;
+}
+.closing-line {
+    font-family: 'IM Fell English', serif;
+    font-size: 1rem; color: var(--ink-faded); margin-bottom: 8px;
+    font-style: italic;
+}
+.signatures {
+    display: flex; gap: 60px; margin-top: 15px; flex-wrap: wrap;
+}
+.sig-block { text-align: center; }
+.sig-name {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5rem; color: var(--ink); font-weight: 700;
+    line-height: 1; margin-bottom: 4px;
+    position: relative;
+}
+.sig-name::after {
+    content: '';
+    display: block; width: 100%; height: 1px;
+    background: var(--ink); margin-top: 6px;
+    transform: rotate(-1deg);
+}
+.sig-role {
+    font-family: 'Cinzel', serif; font-size: 0.6rem;
+    letter-spacing: 3px; color: var(--ink-light); text-transform: uppercase;
+    margin-top: 8px;
+}
+
+/* ──────────── RSVP SLIP ──────────── */
+.rsvp-slip {
+    margin: 0 auto; max-width: 820px;
+    width: 100%;
+    position: relative; z-index: 1;
+    margin-top: 40px;
+}
+
+.rsvp-slip-inner {
+    background: linear-gradient(135deg, #fdf8ec, #f3e6c4);
+    border: 1px dashed rgba(184, 134, 11, 0.5);
+    padding: 40px 60px;
+    position: relative;
+    text-align: center;
+}
+.rsvp-slip-inner::before {
+    content: '✂ ─ ─ ─ ─ ─ ─ ─ ─ ─ cut here ─ ─ ─ ─ ─ ─ ─ ─ ─ ✂';
+    position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+    background: transparent; padding: 0 10px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.75rem; color: var(--ink-light);
+    white-space: nowrap; letter-spacing: 2px;
+}
+
+.rsvp-title {
+    font-family: 'Cinzel', serif; font-size: 0.75rem;
+    letter-spacing: 6px; color: var(--gold); text-transform: uppercase;
+    margin-bottom: 15px;
+}
+.rsvp-text {
+    font-family: 'IM Fell English', serif; font-style: italic;
+    color: var(--ink-faded); font-size: 1rem; margin-bottom: 25px;
+    line-height: 1.8;
+}
+
+.btn-wa {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: #1a5e2e; color: #e8f5e9;
+    font-family: 'Cinzel', serif; font-size: 0.75rem;
+    letter-spacing: 3px; text-transform: uppercase;
+    text-decoration: none;
+    padding: 14px 35px; border: 1px solid #2d8a4a;
+    transition: 0.3s;
+}
+.btn-wa:hover { background: #25a244; color: white; }
+.btn-wa svg { width: 18px; fill: currentColor; }
+
+/* ──────────── POSTAGE STAMPS ──────────── */
+.stamp {
+    position: absolute;
+    border: 8px solid var(--parchment);
+    outline: 1px solid rgba(184,134,11,0.4);
+    background: var(--parchment-dk);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 8px;
+    box-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+    font-family: 'Cinzel', serif;
+    z-index: 2;
+}
+.stamp-1 { width: 80px; height: 95px; top: 20px; right: 20px; }
+.stamp-inner { font-size: 1.8rem; margin-bottom: 4px; }
+.stamp-text { font-size: 0.4rem; letter-spacing: 2px; color: var(--gold); text-transform: uppercase; }
+.stamp-value { font-size: 0.55rem; color: var(--red-wax); margin-top: 2px; letter-spacing: 1px; }
+
+/* zigzag stamp edge */
+.stamp::before, .stamp::after {
+    content: '';
+    position: absolute; left: -10px; right: -10px;
+    height: 10px;
+    background:
+        radial-gradient(circle at 5px 5px, transparent 5px, var(--parchment) 5px) -5px 0 / 10px 10px;
+}
+.stamp::before { top: -10px; }
+.stamp::after  { bottom: -10px; background: radial-gradient(circle at 5px 5px, transparent 5px, var(--parchment) 5px) -5px 0 / 10px 10px; }
+
+/* postmark */
+.postmark {
+    position: absolute; top: 20px; right: 110px;
+    width: 90px; height: 90px;
+    border: 2px solid var(--red-wax);
+    border-radius: 50%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    transform: rotate(-15deg);
+    opacity: 0.4;
+    pointer-events: none;
+}
+.postmark::before, .postmark::after {
+    content: '──────';
+    position: absolute; left: 50%; transform: translateX(-50%);
+    color: var(--red-wax); font-size: 0.4rem; letter-spacing: 2px;
+}
+.postmark::before { top: 20px; }
+.postmark::after  { bottom: 20px; }
+.postmark span {
+    font-family: 'Cinzel', serif; font-size: 0.45rem;
+    color: var(--red-wax); letter-spacing: 2px;
+    text-align: center; text-transform: uppercase; line-height: 1.8;
+}
+
+/* ──────────── VENUE INSET ──────────── */
+.venue-card {
+    background: rgba(180,134,11,0.05);
+    border: 1px solid rgba(184,134,11,0.2);
+    padding: 22px 28px; margin: 20px 0;
+    display: flex; gap: 20px; align-items: flex-start;
+}
+.venue-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 2px; }
+.venue-info h4 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.4rem; color: var(--ink); margin-bottom: 4px;
+}
+.venue-info p {
+    font-family: 'IM Fell English', serif; font-style: italic;
+    color: var(--ink-faded); font-size: 0.9rem; line-height: 1.7;
+}
+
+/* ──────────── FOLDED CORNER ──────────── */
+.fold-corner {
+    position: absolute; bottom: 0; right: 0;
+    width: 0; height: 0;
+    border-style: solid;
+    border-width: 0 0 50px 50px;
+    border-color: transparent transparent rgba(184,134,11,0.25) transparent;
+}
+.fold-corner::after {
+    content: '';
+    position: absolute; bottom: -50px; right: 0;
+    width: 0; height: 0;
+    border-style: solid;
+    border-width: 50px 50px 0 0;
+    border-color: var(--parchment-dk) transparent transparent transparent;
+}
+
+/* ──────────── ANIMATIONS ──────────── */
+.reveal { opacity: 0; transform: translateY(20px); transition: 0.7s ease; }
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+/* ──────────── MOBILE ──────────── */
+@media (max-width: 680px) {
+    .letter-body, .closing { padding: 25px 30px 35px 40px; }
+    .letter-header { padding: 40px 30px 25px; }
+    .letter-margin { left: 35px; }
+    .signatures { gap: 30px; }
+    .rsvp-slip-inner { padding: 35px 25px; }
+    .postmark { display: none; }
+    .stamp-1 { width: 65px; height: 78px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Loader -->
+<div id="loader">
+    <div class="wax-seal-loader">✉</div>
+    <div class="loader-text">Unsealing your invitation…</div>
+    <button class="open-btn" id="open-btn">Break the Seal</button>
+</div>
+
+<!-- The Letter -->
+<div class="envelope-scene">
+    <div class="letter" id="letter">
+        <div class="letter-lines"></div>
+        <div class="letter-margin"></div>
+        <div class="fold-corner"></div>
+
+        <!-- Postage -->
+        <div class="stamp stamp-1">
+            <div class="stamp-inner">🌸</div>
+            <div class="stamp-text">India Post</div>
+            <div class="stamp-value">₹5.00</div>
+        </div>
+        <div class="postmark">
+            <span>JAIPUR<br>RAJ · 302001<br>DEC 2024</span>
+        </div>
+
+        <!-- Header -->
+        <div class="letter-header reveal">
+            <div class="wax-seal">❧</div>
+            <div class="header-ornament">✦ &nbsp; ✦ &nbsp; ✦</div>
+            <div class="letter-date-place">Jaipur, Rajasthan &nbsp;·&nbsp; December, 2024</div>
+            <h1 class="couple-names">Arjun <span class="ampersand">&amp;</span> Meera</h1>
+            <div class="tagline">Together at last · Forever begins now</div>
+        </div>
+
+        <!-- Body -->
+        <div class="letter-body">
+
+            <div class="salutation reveal">Dearest,</div>
+
+            <p class="letter-para reveal">
+                With hearts overflowing with joy and eyes glistening with the warmth of a thousand blessings, we pen these words to you — our most beloved family and cherished friends. You have walked beside us through every season of life, and now we ask you to be present for the most sacred of them all.
+            </p>
+
+            <p class="letter-para reveal">
+                It was never just a coincidence. From the first shared glance across a crowded room to the countless conversations that stretched into the early hours of dawn, <em>our souls recognized each other long before our hearts dared to speak.</em> What began as a friendship blossomed into a profound bond, rooted in laughter, shared dreams, and an unwavering belief in forever.
+            </p>
+
+            <div class="shayari-block reveal">
+                <div class="shayari-text">
+                    "मोहब्बत की कोई मंज़िल नहीं होती,<br>बस साथ चलना ही सब कुछ है।"
+                    <em>Love has no destination — walking together is everything.</em>
+                </div>
+            </div>
+
+            <p class="letter-para reveal">
+                And so, with the grace of God and the blessings of our elders, we invite you to celebrate with us across <strong>three evenings of joy, music, and sacred union.</strong>
+            </p>
+
+            <!-- Events -->
+            <div class="events-block reveal">
+                <div class="event-row">
+                    <span class="event-glyph">🌼</span>
+                    <span class="event-name">Haldi</span>
+                    <span class="event-dot"></span>
+                    <span class="event-when">Dec 10th &nbsp;·&nbsp; 11:00 AM</span>
+                </div>
+                <div class="event-row">
+                    <span class="event-glyph">🎵</span>
+                    <span class="event-name">Sangeet</span>
+                    <span class="event-dot"></span>
+                    <span class="event-when">Dec 11th &nbsp;·&nbsp; 7:00 PM</span>
+                </div>
+                <div class="event-row">
+                    <span class="event-glyph">🕯️</span>
+                    <span class="event-name">The Wedding</span>
+                    <span class="event-dot"></span>
+                    <span class="event-when">Dec 12th &nbsp;·&nbsp; 8:00 PM</span>
+                </div>
+            </div>
+
+            <!-- Venue -->
+            <div class="venue-card reveal">
+                <div class="venue-icon">📍</div>
+                <div class="venue-info">
+                    <h4>The Grand Palace Banquet</h4>
+                    <p>Palace Road, Civil Lines, Jaipur, Rajasthan — 302 006<br>
+                    Nestled in the heart of the Pink City, adorned with Rajasthani grandeur.</p>
+                </div>
+            </div>
+
+            <!-- Dress Code -->
+            <div class="dresscode-inline reveal">
+                <span class="dress-label">Dress to celebrate</span>
+                <div class="dress-item">
+                    <div class="dress-swatch" style="background:#e8c84a"></div>
+                    <span>Haldi — Yellows &amp; Whites</span>
+                </div>
+                <div class="dress-item">
+                    <div class="dress-swatch" style="background:#7b2d8b"></div>
+                    <span>Sangeet — Jewel Tones</span>
+                </div>
+                <div class="dress-item">
+                    <div class="dress-swatch" style="background:#8B0000"></div>
+                    <span>Wedding — Reds &amp; Golds</span>
+                </div>
+            </div>
+
+            <p class="letter-para reveal">
+                Your presence is the greatest gift you could offer us. Kindly send word of your arrival by the <em>25th of November</em> so that we may prepare a place for you in our hearts — and at the table.
+            </p>
+
+            <div class="letter-divider reveal">✦ &nbsp; ✦ &nbsp; ✦</div>
+
+            <!-- Journey as P.S. -->
+            <div class="ps-block reveal">
+                <div class="ps-title">P.S. — How we arrived here</div>
+                <div class="ps-entry">
+                    <div class="ps-bullet">I</div>
+                    <p><strong>October 2021</strong> — Where it all began. A shared smile that neither of us could forget.</p>
+                </div>
+                <div class="ps-entry">
+                    <div class="ps-bullet">II</div>
+                    <p><strong>2022</strong> — Late night calls, long walks, and a thousand small moments that built something extraordinary.</p>
+                </div>
+                <div class="ps-entry">
+                    <div class="ps-bullet">III</div>
+                    <p><strong>February 2023</strong> — A magical evening under the Jaipur sky. The answer was always yes.</p>
+                </div>
+                <div class="ps-entry">
+                    <div class="ps-bullet">IV</div>
+                    <p><strong>December 2024</strong> — The grandest chapter begins. We are so glad you will be part of it.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Closing / Signature -->
+        <div class="closing reveal">
+            <div class="closing-line">With all our love and an open door,</div>
+            <div class="signatures">
+                <div class="sig-block">
+                    <div class="sig-name">Arjun</div>
+                    <div class="sig-role">The Groom</div>
+                </div>
+                <div class="sig-block">
+                    <div class="sig-name">Meera</div>
+                    <div class="sig-role">The Bride</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RSVP Slip -->
+    <div class="rsvp-slip reveal" style="transition-delay:0.4s">
+        <div class="rsvp-slip-inner">
+            <div class="rsvp-title">✦ &nbsp; R.S.V.P. &nbsp; ✦</div>
+            <div class="rsvp-text">
+                We eagerly await your reply.<br>
+                Kindly confirm your presence by November 25th, 2024.
+            </div>
+            <a class="btn-wa" href="https://wa.me/919999999999?text=Dear%20Arjun%20%26%20Meera%2C%20I%20am%20honoured%20to%20confirm%20my%20attendance%20at%20your%20wedding%20%F0%9F%92%9B" target="_blank">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Send Word by WhatsApp
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+// ─── LOADER ───
+let pct = 0;
+const interval = setInterval(() => {
+    pct += Math.random() * 15;
+    if (pct >= 100) {
+        clearInterval(interval);
+        setTimeout(() => {
+            document.getElementById('open-btn').style.display = 'block';
+        }, 300);
+    }
+}, 130);
+
+document.getElementById('open-btn').addEventListener('click', () => {
+    const loader = document.getElementById('loader');
+    loader.style.transition = 'opacity 0.8s ease';
+    loader.style.opacity = '0';
+    setTimeout(() => {
+        loader.style.display = 'none';
+        document.getElementById('letter').classList.add('animate');
+        initReveal();
+    }, 800);
+});
+
+// ─── SCROLL REVEAL ───
+function initReveal() {
+    const els = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver(entries => {
+        entries.forEach((e, i) => {
+            if (e.isIntersecting) {
+                setTimeout(() => e.target.classList.add('in'), i * 60);
+            }
+        });
+    }, { threshold: 0.08 });
+    els.forEach(el => obs.observe(el));
+}
+</script>
+</body>
+</html>

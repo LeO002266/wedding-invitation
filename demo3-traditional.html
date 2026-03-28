@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grand Indian Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Great+Vibes&family=Hind:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="demo3-traditional.css" />
+</head>
+<body>
+  <!-- Envelope invitation opening -->
+  <div class="envelope-overlay" id="envelopeOverlay">
+    <div class="envelope" id="envelope">
+      <div class="envelope-ganesh">🪔</div>
+      <div class="envelope-flap"></div>
+      <div class="envelope-front">
+        <div class="envelope-names">Ishaan &amp; Meera</div>
+        <div class="envelope-sub">Wedding Invitation</div>
+        <div class="envelope-hint">Tap to open the invitation</div>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <nav class="nav">
+      <div class="nav-left">
+        <div>
+          <div class="nav-title">Grand Indian Wedding</div>
+          <div class="nav-subtitle">Ishaan &amp; Meera • Udaipur</div>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a href="#invite">Invite</a>
+        <a href="#couple">Couple</a>
+        <a href="#events">Events</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#venue">Venue</a>
+        <a href="#rsvp">RSVP</a>
+      </div>
+      <button type="button" class="audio-toggle" id="audioToggle">
+        <span class="icon">🎶</span>
+        <span id="audioLabel">Play shehnai</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Background shehnai music -->
+  <audio id="shehnaiAudio" loop>
+    <!-- Replace src with your shehnai.mp3 file in client projects -->
+    <source src="shehnai.mp3" type="audio/mpeg" />
+  </audio>
+
+  <main class="container">
+    <!-- Parallax decorative glows -->
+    <div class="parallax-bg" id="parallaxBg">
+      <div class="parallax-layer layer-1"></div>
+      <div class="parallax-layer layer-2"></div>
+    </div>
+
+    <!-- Invitation hero (card-style like printed invite) -->
+    <section id="invite" class="fade-section">
+      <div class="section-heading">
+        <div class="section-label">Wedding Invitation</div>
+        <div class="section-title">You Are Cordially Invited</div>
+        <div class="section-divider"></div>
+      </div>
+      <div class="invite-card">
+        <div class="invite-ornament invite-ornament-top"></div>
+        <div class="invite-ornament invite-ornament-bottom"></div>
+        <div class="invite-inner">
+          <div class="invite-symbol" aria-hidden="true">ॐ</div>
+          <div class="invite-script">Ishaan &amp; Meera</div>
+          <div class="invite-subtitle">Together with their families</div>
+          <div class="invite-divider"></div>
+          <div class="invite-details">
+            <div class="invite-detail">
+              <div class="invite-kicker">Wedding Day</div>
+              <div class="invite-value">Sunday, 12 October 2026</div>
+            </div>
+            <div class="invite-detail">
+              <div class="invite-kicker">Time</div>
+              <div class="invite-value">8:00 PM onwards</div>
+            </div>
+            <div class="invite-detail">
+              <div class="invite-kicker">Venue</div>
+              <div class="invite-value">Lakeview Palace, Udaipur</div>
+            </div>
+          </div>
+          <div class="invite-countdown" id="countdown" aria-live="polite">
+            <span class="countdown-label">Celebration begins in</span>
+            <span class="countdown-value" id="countdownValue">—</span>
+          </div>
+          <div class="invite-actions">
+            <button class="btn-outline btn-print" type="button" id="printInvite">
+              <span>🖨️</span>
+              Print / Save PDF
+            </button>
+            <a href="#events" class="btn-outline">
+              <span>✨</span>
+              View Events
+            </a>
+          </div>
+          <div class="invite-note">
+            Dress code: Traditional Indian • Blessings &amp; love only
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Couple -->
+    <section id="couple" class="fade-section">
+      <div class="section-heading">
+        <div class="section-label">The Couple</div>
+        <div class="section-title">Ishaan &amp; Meera</div>
+        <div class="section-divider"></div>
+      </div>
+      <div class="card">
+        <div class="card-inner couple-layout">
+          <div class="couple-text">
+            <div class="couple-names-script">Ishaan &amp; Meera</div>
+            <div class="couple-names-sub">With the blessings of their families</div>
+            <p
+              id="typewriterText"
+              class="couple-text-main"
+              data-text="We invite you to celebrate a royal wedding in the City of Lakes – Udaipur. Amidst palaces, shimmering waters and a sky full of lanterns, Ishaan &amp; Meera will begin their new journey as husband and wife, and your presence will complete their joy."
+            >
+              We invite you to celebrate a royal wedding in the City of Lakes – Udaipur. Amidst palaces,
+              shimmering waters and a sky full of lanterns, Ishaan &amp; Meera will begin their new journey
+              as husband and wife, and your presence will complete their joy.
+            </p>
+          </div>
+          <div class="couple-photo-frame">
+            <div class="couple-photo-inner">
+              Couple photo goes here<br />
+              <small>(replace with couple-traditional.jpg)</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Events timeline -->
+    <section id="events" class="fade-section">
+      <div class="section-heading">
+        <div class="section-label">Ceremonies</div>
+        <div class="section-title">Wedding Events</div>
+        <div class="section-divider"></div>
+      </div>
+      <div class="card">
+        <div class="card-inner">
+          <div class="timeline-traditional" id="eventsTimeline">
+            <div class="timeline-event">
+              <div class="timeline-event-title">Mehendi &amp; Sangeet</div>
+              <div class="timeline-event-meta">Friday, 10 October 2026 • 6:30 PM • Terrace Courtyard</div>
+              <div class="timeline-event-text">
+                An evening of music, colours and dance beneath the lantern-lit sky. Dress code: bright &amp; festive Indian.
+              </div>
+            </div>
+            <div class="timeline-event">
+              <div class="timeline-event-title">Haldi Ceremony</div>
+              <div class="timeline-event-meta">Saturday, 11 October 2026 • 11:00 AM • Inner Courtyard</div>
+              <div class="timeline-event-text">
+                Join us for a joyful haldi as family and friends shower the couple with turmeric, laughter and blessings.
+              </div>
+            </div>
+            <div class="timeline-event">
+              <div class="timeline-event-title">Baraat &amp; Varmala</div>
+              <div class="timeline-event-meta">Sunday, 12 October 2026 • 5:00 PM • Palace Entrance</div>
+              <div class="timeline-event-text">
+                Dance with the baraat as Ishaan arrives in royal style, followed by the varmala ceremony with a view of the lake.
+              </div>
+            </div>
+            <div class="timeline-event">
+              <div class="timeline-event-title">Wedding &amp; Pheras</div>
+              <div class="timeline-event-meta">Sunday, 12 October 2026 • 8:00 PM • Lakeside Mandap</div>
+              <div class="timeline-event-text">
+                Witness the sacred vows and seven pheras performed to the sound of shehnai and mantras.
+              </div>
+            </div>
+            <div class="timeline-event">
+              <div class="timeline-event-title">Reception</div>
+              <div class="timeline-event-meta">Monday, 13 October 2026 • 8:30 PM • Grand Ballroom</div>
+              <div class="timeline-event-text">
+                Celebrate the newlyweds with an evening of music, gourmet cuisine and heartfelt toasts.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery slider -->
+    <section id="gallery" class="fade-section">
+      <div class="section-heading">
+        <div class="section-label">Memories</div>
+        <div class="section-title">Photo Gallery</div>
+        <div class="section-divider"></div>
+      </div>
+      <div class="card">
+        <div class="card-inner">
+          <div class="gallery-slider" id="gallerySlider">
+            <div class="slider-track" id="sliderTrack">
+              <article class="slide">
+                <div class="slide-photo">
+                  Pre-wedding shoot by the lake<br />
+                  <small>(slider-1.jpg)</small>
+                </div>
+                <p class="slide-caption">
+                  Soft sunsets, quiet conversations and the calm of the lake – a glimpse into Ishaan &amp; Meera’s journey.
+                </p>
+              </article>
+              <article class="slide">
+                <div class="slide-photo">
+                  Haldi &amp; Mehendi laughter<br />
+                  <small>(slider-2.jpg)</small>
+                </div>
+                <p class="slide-caption">
+                  Colours, smiles and the sound of dhol – the joy of families coming together.
+                </p>
+              </article>
+              <article class="slide">
+                <div class="slide-photo">
+                  Wedding mandap under the stars<br />
+                  <small>(slider-3.jpg)</small>
+                </div>
+                <p class="slide-caption">
+                  A regal mandap on the water, lit by diyas and stars as vows are exchanged.
+                </p>
+              </article>
+            </div>
+            <div class="slider-controls">
+              <button type="button" class="slider-arrow" id="prevSlide">&larr; Prev</button>
+              <div class="slider-dots" id="sliderDots"></div>
+              <button type="button" class="slider-arrow" id="nextSlide">Next &rarr;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Venue -->
+    <section id="venue" class="fade-section">
+      <div class="section-heading">
+        <div class="section-label">Venue</div>
+        <div class="section-title">The Royal Setting</div>
+        <div class="section-divider"></div>
+      </div>
+      <div class="card">
+        <div class="card-inner">
+          <p class="venue-text">
+            The Lakeview Palace, Udaipur<br />
+            Pichola Lake Road, Udaipur, Rajasthan 313001
+          </p>
+          <p class="venue-text">
+            A heritage palace overlooking the serene waters of Lake Pichola, framed by Aravalli hills
+            and sunset skies – the perfect backdrop for a royal celebration.
+          </p>
+          <a href="https://maps.google.com" target="_blank" rel="noreferrer" class="btn-outline">
+            <span>📍</span>
+            View on map
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- RSVP -->
+    <section id="rsvp" class="fade-section">
+      <div class="section-heading">
+        <div class="section-label">RSVP</div>
+        <div class="section-title">Bless The Couple</div>
+        <div class="section-divider"></div>
+      </div>
+      <div class="card">
+        <div class="card-inner">
+          <p class="venue-text">
+            Kindly confirm your presence so we can welcome you with the warmth and hospitality of Rajasthan.
+          </p>
+          <form class="rsvp-form" id="rsvpFormTraditional">
+            <div class="form-row">
+              <div>
+                <label class="field-label" for="nameTraditional">Full Name</label>
+                <input id="nameTraditional" name="nameTraditional" type="text" class="field-input" required />
+              </div>
+              <div>
+                <label class="field-label" for="cityTraditional">City</label>
+                <input id="cityTraditional" name="cityTraditional" type="text" class="field-input" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div>
+                <label class="field-label" for="attendanceTraditional">Will You Attend?</label>
+                <select id="attendanceTraditional" name="attendanceTraditional" class="field-select" required>
+                  <option value="">Select an option</option>
+                  <option value="all">All functions</option>
+                  <option value="wedding">Wedding only</option>
+                  <option value="reception">Reception only</option>
+                  <option value="no">Unable to attend</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="guestsTraditional">Number of Guests</label>
+                <input id="guestsTraditional" name="guestsTraditional" type="number" min="1" max="12" class="field-input" required />
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="messageTraditional">Message / Blessings</label>
+              <textarea id="messageTraditional" name="messageTraditional" class="field-textarea" placeholder="Share your wishes for Ishaan &amp; Meera"></textarea>
+            </div>
+            <button type="submit" class="btn-submit">
+              <span>💌</span>
+              Send RSVP
+            </button>
+            <p class="rsvp-note">
+              This is a demo RSVP for portfolio purposes. For real projects, this form can be linked to email or a sheet.
+            </p>
+            <div class="form-message" id="formMessageTraditional"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Change content guide -->
+    <!--
+      TO CUSTOMISE THIS DEMO:
+      - Replace "Ishaan & Meera" with client names.
+      - Update dates, times and venues in the Events section.
+      - Swap the couple photo placeholder with an actual image.
+      - Update the Lakeview Palace details and map link.
+      - Tune colours or flower count if needed for performance.
+    -->
+  </main>
+
+  <div class="scroll-indicator" id="scrollIndicator">
+    <div class="scroll-indicator-arrow">
+      <div class="scroll-indicator-dot"></div>
+    </div>
+    <div>Scroll</div>
+  </div>
+
+  <footer>
+    <span>Grand Indian Animated Wedding Demo • Portfolio Ready</span>
+  </footer>
+
+  <script src="demo3-traditional.js"></script>
+</body>
+</html>
+
